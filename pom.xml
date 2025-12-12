@@ -8,9 +8,25 @@
 	<version>0.0.1-SNAPSHOT</version>
 
 	<name>prof.curso2023.ejercicio3</name>
+	
+	<repositories>
+	    <repository>
+	        <id>jitpack.io</id>
+	        <url>https://jitpack.io</url>
+	    </repository>
+	</repositories>
+	
+	<pluginRepositories>
+    <pluginRepository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </pluginRepository>
+</pluginRepositories>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.source>21</maven.compiler.source>
+    	<maven.compiler.target>21</maven.compiler.target>
 	</properties>
 
 	<dependencies>
@@ -37,9 +53,9 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.6.0</version>
+				<version>3.13.0</version>
 				<configuration>
-					<release>11</release>
+					<release>21</release>
 				</configuration>
 			</plugin>
 			
@@ -49,8 +65,32 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>2.22.0</version>
 			</plugin>
-
+			
+			<plugin>
+	            <groupId>com.github.BowenHuangZFOZ</groupId>
+	            <artifactId>test-smells-maven-plugin</artifactId>
+	            <version>v0.0.3</version>
+	            <configuration>
+			        <tsDetectJar>${project.basedir}/TestSmellDetector.jar</tsDetectJar>
+			    </configuration>
+	        </plugin>
+			<!--<plugin>
+		      <groupId>es.upm.grise.prof</groupId>
+		      <artifactId>test-smells-maven-plugin</artifactId>
+		      <version>0.0.1-SNAPSHOT</version>
+		      <configuration>
+		         配置1：相对路径
+		        <tsDetectJar>${project.basedir}/TestSmellDetector.jar</tsDetectJar>
+		        
+		         配置2：放在lib目录
+		        <tsDetectJar>${project.basedir}/lib/TestSmellDetector.jar</tsDetectJar>
+		        
+		        配置3：绝对路径
+		        <tsDetectJar>C:\Herramientas\TestSmellDetector.jar</tsDetectJar>
+		      </configuration>
+		    </plugin> -->
 		</plugins>
 	</build>
+	
 
 </project>
