@@ -13,6 +13,13 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 
+	<pluginRepositories>
+		<pluginRepository>
+			<id>jitpack.io</id>
+			<url>https://jitpack.io</url>
+		</pluginRepository>
+	</pluginRepositories>
+
 	<dependencies>
 		<!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api -->
 		<dependency>
@@ -50,6 +57,20 @@
 				<version>2.22.0</version>
 			</plugin>
 
+			<plugin>
+                <groupId>com.github.Dfpello</groupId>
+                <artifactId>test-smell-analyzer-plugin-dfp</artifactId>
+                <version>v1.0.4</version>
+                <executions>
+                    <execution>
+                        <id>test-smell-analysis</id>
+                        <phase>test</phase> 
+                        <goals>
+                            <goal>list-smells</goal> 
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
 		</plugins>
 	</build>
 
